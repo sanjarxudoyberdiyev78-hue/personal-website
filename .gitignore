@@ -1,8 +1,24 @@
-# Claude Code local settings
-.claude/
-CLAUDE.md
+# Maxfiy fayllar (parol, kalit, token)
+.env
+.env.*
+*.key
+*.pem
 
-# OS / OneDrive junk
+# Claude sozlamalari
+.claude/
+
+# Netlify va npm qoldiqlari
+.netlify/
+node_modules/
+
+# Loglar
+*.log
+
+# Tizim o'zi yaratadigan keraksiz fayllar
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Muharrir sozlamalari
+.vscode/
+.idea/

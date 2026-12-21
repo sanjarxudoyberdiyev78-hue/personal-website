@@ -1,164 +1,103 @@
-// ===== Ibrohim Qodirov — shaxsiy sayt skripti =====
+// ===== 1. Pastki qismdagi yilni avtomatik yangilash =====
+// Shunda har yili "© 2026" ni qo'lda o'zgartirish shart emas.
+document.getElementById("yil").textContent = new Date().getFullYear();
 
-(function () {
-  "use strict";
 
-  const STORAGE_KEY = "site-lang";
-  const THEME_KEY = "site-theme";
-  const SUPPORTED = ["uz", "ru"];
-  const THEMES = ["dark", "light"];
+// ===== 2. Kunduzgi / tungi rejim =====
+const tugma = document.getElementById("mavzu-tugma");
 
-  /**
-   * Sahifadagi barcha matnlarni tanlangan tilga o'tkazadi.
-   * Elementlarda data-uz / data-ru atributlari bo'lishi kerak.
-   */
-  function applyLanguage(lang) {
-    if (!SUPPORTED.includes(lang)) lang = "uz";
-
-    document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
-      const value = el.getAttribute("data-" + lang);
-      if (value === null) return;
-
-      if (el.tagName === "META") {
-        el.setAttribute("content", value);
-      } else {
-        el.textContent = value;
-      }
-    });
-
-    document.documentElement.setAttribute("lang", lang);
-
-    // Til tugmalarining holatini yangilash
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
-    });
-
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch (e) {
-      /* localStorage mavjud bo'lmasa, e'tiborsiz qoldiramiz */
-    }
+// Rejimni yoqadi va tugma belgisini o'zgartiradi
+function rejimniQoy(rejim) {
+  if (rejim === "tungi") {
+    document.documentElement.setAttribute("data-mavzu", "tungi");
+    tugma.textContent = "☀️";   // tungi rejimda "quyosh" — kunduzga qaytish uchun
+  } else {
+    document.documentElement.removeAttribute("data-mavzu");
+    tugma.textContent = "🌙";   // kunduzgi rejimda "oy" — tunga o'tish uchun
   }
+}
 
-  /** Saqlangan yoki brauzer tilini aniqlaydi (standart: uz). */
-  function detectLanguage() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY);
-    } catch (e) {
-      /* ignore */
+// Sahifa ochilganda: avval tanlangan rejimni eslab qolamiz.
+// Hali tanlanmagan bo'lsa, kompyuter/telefon sozlamasiga qaraymiz.
+const saqlangan = localStorage.getItem("rejim");
+const tizimTungi = window.matchMedia("(prefers-color-scheme: dark)").matches;
+rejimniQoy(saqlangan || (tizimTungi ? "tungi" : "kunduzgi"));
+
+// Tugma bosilganda rejimni almashtiramiz va eslab qolamiz
+tugma.addEventListener("click", function () {
+  const hozirTungi = document.documentElement.getAttribute("data-mavzu") === "tungi";
+  const yangi = hozirTungi ? "kunduzgi" : "tungi";
+  rejimniQoy(yangi);
+  localStorage.setItem("rejim", yangi);
+});
+
+
+// ===== 3. Menyuda hozirgi bo'limni belgilash =====
+// Sahifa aylantirilganda ekrandagi bo'limning havolasi jigarrang bo'ladi.
+const menyuHavolalar = document.querySelectorAll("nav a");
+
+function faolQil(id) {
+  menyuHavolalar.forEach(function (havola) {
+    const faol = havola.getAttribute("href") === "#" + id;
+    havola.classList.toggle("faol", faol);
+    // Telefonda menyu qatori o'zi surilib, belgilangan havolani ko'rsatadi
+    const nav = havola.parentElement;
+    if (faol && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollTo({ left: havola.offsetLeft - nav.offsetLeft - 24, behavior: "smooth" });
     }
-    if (SUPPORTED.includes(saved)) return saved;
-
-    const nav = (navigator.language || "").toLowerCase();
-    if (nav.startsWith("ru")) return "ru";
-    return "uz";
-  }
-
-  /** Tanlangan rejimni (light/dark) qo'llaydi va saqlaydi. */
-  function applyTheme(theme) {
-    if (!THEMES.includes(theme)) theme = "dark";
-    document.documentElement.setAttribute("data-theme", theme);
-
-    const toggle = document.getElementById("themeToggle");
-    if (toggle) toggle.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
-
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {
-      /* ignore */
-    }
-  }
-
-  /** Saqlangan yoki tizim rejimini aniqlaydi (standart: dark). */
-  function detectTheme() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(THEME_KEY);
-    } catch (e) {
-      /* ignore */
-    }
-    if (THEMES.includes(saved)) return saved;
-
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
-    }
-    return "dark";
-  }
-
-  /** Sichqoncha harakatiga ergashuvchi yorug'lik. */
-  function initCursorGlow() {
-    const glow = document.getElementById("cursorGlow");
-    if (!glow) return;
-    if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
-
-    let raf = null;
-    let x = 0;
-    let y = 0;
-
-    function render() {
-      raf = null;
-      glow.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
-    }
-
-    window.addEventListener("mousemove", function (e) {
-      x = e.clientX;
-      y = e.clientY;
-      glow.style.opacity = "1";
-      if (raf === null) raf = window.requestAnimationFrame(render);
-    });
-
-    document.addEventListener("mouseleave", function () {
-      glow.style.opacity = "0";
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    // 1) Til
-    applyLanguage(detectLanguage());
-
-    // 1b) Rejim (light/dark)
-    applyTheme(detectTheme());
-    const themeToggle = document.getElementById("themeToggle");
-    if (themeToggle) {
-      themeToggle.addEventListener("click", function () {
-        const current = document.documentElement.getAttribute("data-theme");
-        applyTheme(current === "light" ? "dark" : "light");
-      });
-    }
-
-    // 1c) Sichqoncha yorug'ligi
-    initCursorGlow();
-
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyLanguage(btn.getAttribute("data-lang"));
-      });
-    });
-
-    // 2) Mobil menyu (burger)
-    const burger = document.getElementById("burger");
-    const nav = document.getElementById("nav");
-
-    function closeMenu() {
-      if (!nav) return;
-      nav.classList.remove("is-open");
-      if (burger) burger.setAttribute("aria-expanded", "false");
-    }
-
-    if (burger && nav) {
-      burger.addEventListener("click", function () {
-        const open = nav.classList.toggle("is-open");
-        burger.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      // Menyudagi havola bosilganda yopiladi
-      nav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", closeMenu);
-      });
-    }
-
-    // 3) Footer'dagi yil
-    const yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   });
-})();
+}
+
+const kuzatuvchi = new IntersectionObserver(function (yozuvlar) {
+  yozuvlar.forEach(function (yozuv) {
+    if (yozuv.isIntersecting) faolQil(yozuv.target.id);
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });   // ekranning o'rta qismiga kelgan bo'lim
+
+document.querySelectorAll("section[id]").forEach(function (bolim) {
+  kuzatuvchi.observe(bolim);
+});
+
+// Eng tepada (hero) — "Bosh sahifa" belgilanadi
+window.addEventListener("scroll", function () {
+  if (window.scrollY < 200) {
+    menyuHavolalar.forEach(function (h) {
+      h.classList.toggle("faol", h.getAttribute("href") === "#");
+    });
+  }
+});
+
+
+// ===== 4. Bo'limlar pastdan yumshoq chiqishi =====
+// CSS ga "JS ishlayapti" deb belgi beramiz: JS bo'lmasa, hamma narsa oddiy ko'rinadi.
+document.documentElement.classList.add("js");
+
+const chiqadiganlar = document.querySelectorAll(
+  ".bolim h2, .karta, .sj, #aloqa .tugmalar, #aloqa .savol"
+);
+
+chiqadiganlar.forEach(function (el) {
+  el.classList.add("paydo");
+  // Bir qatordagi kartalar birin-ketin chiqadi (har biri 0,1 soniya keyin)
+  if (el.classList.contains("karta") || el.classList.contains("sj")) {
+    const tartib = Array.prototype.indexOf.call(el.parentElement.children, el);
+    el.style.transitionDelay = (tartib % 4) * 0.1 + "s";
+  }
+});
+
+const chiqaruvchi = new IntersectionObserver(function (yozuvlar) {
+  yozuvlar.forEach(function (yozuv) {
+    if (!yozuv.isIntersecting) return;
+    const el = yozuv.target;
+    el.classList.add("korindi");
+    chiqaruvchi.unobserve(el);   // faqat bir marta chiqadi
+    // Chiqib bo'lgach, vaqtinchalik sozlamalarni olib tashlaymiz,
+    // shunda kartaning o'z "ko'tarilish" harakati kechikmasdan ishlaydi
+    el.addEventListener("transitionend", function () {
+      el.classList.remove("paydo", "korindi");
+      el.style.transitionDelay = "";
+    }, { once: true });
+  });
+}, { rootMargin: "0px 0px -10% 0px" });
+
+chiqadiganlar.forEach(function (el) { chiqaruvchi.observe(el); });

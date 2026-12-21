@@ -1,282 +1,233 @@
 <!DOCTYPE html>
-<!-- deploy-test: 2026-06-16 — avtomatik deploy sinovi -->
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ibrohim Qodirov — Founder · Edtech · VibeCoding</title>
-  <meta name="description"
-    data-uz="Ibrohim Qodirov — Founder, o'qituvchi, edtech mutaxassisi va VibeCoding kursi muallifi. Loyihalar, xizmatlar va aloqa."
-    data-ru="Иброхим Кодиров — основатель, преподаватель, edtech-специалист и автор курса VibeCoding. Проекты, услуги и контакты."
-    content="Ibrohim Qodirov — Founder, o'qituvchi, edtech mutaxassisi va VibeCoding kursi muallifi." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjar Xudoyberdiyev — O'qituvchi metodolog</title>
+  <meta name="description" content="Ta'lim dasturlari, metodik qo'llanmalar va o'qituvchilar uchun treninglar.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- Brauzer tabidagi belgi (favicon) va telefon bosh ekrani belgisi -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#2a1613">
+
+  <!-- Havola kartasi: Telegram, Facebook, WhatsApp va boshqalarda ko'rinadi.
+       Rasm manzili to'liq bo'lishi shart. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sanjar Xudoyberdiyev">
+  <meta property="og:title" content="Sanjar Xudoyberdiyev — O'qituvchi metodolog">
+  <meta property="og:description" content="Ta'lim dasturlari, metodik qo'llanmalar va o'qituvchilar uchun treninglar.">
+  <meta property="og:url" content="https://sanjarxudoyberdiyev78-hue.github.io/">
+  <meta property="og:image" content="https://sanjarxudoyberdiyev78-hue.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjar Xudoyberdiyev — O'qituvchi metodolog">
+  <meta property="og:locale" content="uz_UZ">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Work Sans shrifti (rasmdagi sarlavha shriftiga o'xshash) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- Sichqonchaga ergashuvchi yorug'lik effekti -->
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <!-- ===== Header / Navigatsiya ===== -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="logo">
-        <span class="logo-mark">✳</span>
-        <span class="logo-text">Ibrohim&nbsp;Qodirov</span>
+  <!-- Yuqori menyu: och krem rangli tasma -->
+  <header class="menyu">
+    <div class="ichki">
+      <a class="logo" href="#">
+        Sanjar Xudoyberdiyev <span class="yulduzcha">✦</span>
+        <span class="logo-teg">Metodolog</span>
       </a>
-
-      <nav class="nav" id="nav">
-        <a href="#about"    data-uz="Men haqimda" data-ru="Обо мне">Men haqimda</a>
-        <a href="#work"     data-uz="Nima qilaman" data-ru="Чем занимаюсь">Nima qilaman</a>
-        <a href="#projects" data-uz="Loyihalar"   data-ru="Проекты">Loyihalar</a>
-        <a href="#services" data-uz="Xizmatlar"   data-ru="Услуги">Xizmatlar</a>
-        <a href="#contact"  data-uz="Aloqa"       data-ru="Контакты">Aloqa</a>
+      <!-- Bo'limlarga havolalar. Telefonda logo ostida yonga suriladigan qator bo'ladi. -->
+      <nav>
+        <a href="#">Bosh sahifa</a>
+        <a href="#xizmatlar">Xizmatlar</a>
+        <a href="#ishlarim">Ishlarim <span class="yangi">Yangi</span></a>
+        <a href="#fikrlar">Fikrlar</a>
+        <a href="#savol-javob">Savol-javob</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="https://t.me/iakadirov" class="header-tg" target="_blank" rel="noopener"
-          aria-label="Telegram" title="Telegram">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
-          </svg>
-        </a>
-        <button type="button" class="theme-toggle" id="themeToggle"
-          aria-label="Rejimni almashtirish / Сменить тему">
-          <span class="theme-icon theme-icon-dark">🌙</span>
-          <span class="theme-icon theme-icon-light">☀️</span>
-        </button>
-        <div class="lang-switch" role="group" aria-label="Til / Язык">
-          <button type="button" class="lang-btn is-active" data-lang="uz">UZ</button>
-          <span class="lang-sep">|</span>
-          <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        </div>
-        <button type="button" class="burger" id="burger" aria-label="Menyu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="menyu-ong">
+        <!-- Kunduzgi / tungi rejimni almashtiruvchi tugma -->
+        <button class="mavzu-tugma" id="mavzu-tugma" aria-label="Rejimni almashtirish">🌙</button>
+        <a class="menyu-tugma" href="#aloqa">Aloqa</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===== Hero ===== -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow" data-uz="Salom, men" data-ru="Привет, я">Salom, men</p>
-          <h1 class="hero-name">Ibrohim Qodirov</h1>
-          <p class="hero-roles"
-            data-uz="Founder · O'qituvchi · Edtech mutaxassisi · VibeCoding kursi muallifi"
-            data-ru="Основатель · Преподаватель · Edtech-специалист · Автор курса VibeCoding">
-            Founder · O'qituvchi · Edtech mutaxassisi · VibeCoding kursi muallifi
-          </p>
-          <p class="hero-tagline"
-            data-uz="Startup quraman, ta'lim beraman va zamonaviy o'quv dasturlarini yarataman."
-            data-ru="Создаю стартапы, обучаю и разрабатываю современные образовательные программы.">
-            Startup quraman, ta'lim beraman va zamonaviy o'quv dasturlarini yarataman.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary"
-              data-uz="Loyihalarim" data-ru="Мои проекты">Loyihalarim</a>
-            <a href="#contact" class="btn btn-ghost"
-              data-uz="Bog'lanish" data-ru="Связаться">Bog'lanish</a>
+  <!-- 1. HERO: to'q jigarrang fon, chapda matn, o'ngda rasm -->
+  <section class="hero">
+    <div class="ichki hero-ichki">
+      <div class="hero-matn">
+        <!-- Yulduzchalar qatori: matnni o'zingizga moslab o'zgartiring -->
+        <p class="reyting">
+          <span class="yulduzlar">★★★★★</span>
+          O'qituvchilar va maktablar ishonchi
+        </p>
+
+        <h1>Ta'limning har bir bosqichi uchun metodika.</h1>
+
+        <p class="haqida">
+          Men Termiz davlat pedagogika instituti "Pedagogika nazariyasi va tarixi" mutaxassisligi
+          2-bosqich magistrantiman hamda Qumqo'rg'on tumanidagi 20-sonli umumiy o'rta ta'lim
+          maktabining o'quv ishlari bo'yicha direktor o'rinbosariman.
+        </p>
+
+        <!-- Asosiy tugma: ichida dumaloq strelka -->
+        <a class="hero-tugma" href="#aloqa">
+          Bog'lanish
+          <span class="strelka">→</span>
+        </a>
+
+        <!-- Pastki qator: faoliyat yo'nalishlari (rasmdagi "Featured on" o'rniga) -->
+        <div class="yonalishlar">
+          <p>Faoliyat yo'nalishlari</p>
+          <div class="yonalish-qator">
+            <span>◎ Dasturlar</span>
+            <span>▤ Kitoblar</span>
+            <span>✺ Treninglar</span>
+            <span>◈ Metodika</span>
           </div>
         </div>
-        <div class="hero-photo">
-          <img src="express.jpg" alt="Ibrohim Qodirov — VibeCoding" />
-        </div>
       </div>
-    </section>
 
-    <!-- ===== Men haqimda ===== -->
-    <section class="section" id="about">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="dot">✳</span>
-          <span data-uz="Men haqimda" data-ru="Обо мне">Men haqimda</span>
-        </h2>
-        <div class="about-grid">
-          <p class="lead"
-            data-uz="Men — Ibrohim Qodirov, founder va edtech mutaxassisiman. Ta'lim sohasida startuplar quraman, o'qituvchi sifatida bilim ulashaman va amaliyotga yo'naltirilgan o'quv dasturlarini yarataman."
-            data-ru="Я — Иброхим Кодиров, основатель и edtech-специалист. Создаю стартапы в сфере образования, делюсь знаниями как преподаватель и разрабатываю практико-ориентированные учебные программы.">
-            Men — Ibrohim Qodirov, founder va edtech mutaxassisiman. Ta'lim sohasida startuplar
-            quraman, o'qituvchi sifatida bilim ulashaman va amaliyotga yo'naltirilgan o'quv
-            dasturlarini yarataman.
-          </p>
-          <p
-            data-uz="VibeCoding kursining muallifiman — bu yerda zamonaviy texnologiyalar yordamida tezkor va amaliy dasturlash ko'nikmalarini o'rgataman."
-            data-ru="Я автор курса VibeCoding — здесь я обучаю быстрым и практичным навыкам программирования с использованием современных технологий.">
-            VibeCoding kursining muallifiman — bu yerda zamonaviy texnologiyalar yordamida tezkor
-            va amaliy dasturlash ko'nikmalarini o'rgataman.
-          </p>
-        </div>
+      <!-- Rasm: "rasm.jpg". Rasm bo'lmasa, o'rnida "SX" ko'rinadi. -->
+      <div class="rasm-joy">
+        <span>SX</span>
+        <img src="rasm.jpg" alt="Sanjar Xudoyberdiyev" onerror="this.remove()">
       </div>
-    </section>
-
-    <!-- ===== Nima qilaman ===== -->
-    <section class="section section-alt" id="work">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="dot">✳</span>
-          <span data-uz="Nima qilaman" data-ru="Чем занимаюсь">Nima qilaman</span>
-        </h2>
-        <div class="cards cards-3">
-          <article class="card">
-            <h3 data-uz="Startup qurish" data-ru="Создание стартапов">Startup qurish</h3>
-            <p data-uz="Ta'lim va texnologiya sohasida foydali mahsulotlarni g'oyadan ishlaydigan loyihagacha olib chiqaman."
-               data-ru="Довожу полезные продукты в сфере образования и технологий от идеи до работающего проекта.">
-              Ta'lim va texnologiya sohasida foydali mahsulotlarni g'oyadan ishlaydigan loyihagacha
-              olib chiqaman.
-            </p>
-          </article>
-          <article class="card">
-            <h3 data-uz="Ta'lim berish" data-ru="Обучение">Ta'lim berish</h3>
-            <p data-uz="O'quvchilarga zamonaviy dasturlash va texnologiyalarni soddadan murakkabga, amaliyot orqali o'rgataman."
-               data-ru="Обучаю студентов современному программированию и технологиям — от простого к сложному, через практику.">
-              O'quvchilarga zamonaviy dasturlash va texnologiyalarni soddadan murakkabga, amaliyot
-              orqali o'rgataman.
-            </p>
-          </article>
-          <article class="card">
-            <h3 data-uz="O'quv dasturlari" data-ru="Учебные программы">O'quv dasturlari</h3>
-            <p data-uz="Natijaga yo'naltirilgan, tushunarli va strukturalashgan o'quv kurslari hamda dasturlarini ishlab chiqaman."
-               data-ru="Разрабатываю ориентированные на результат, понятные и структурированные учебные курсы и программы.">
-              Natijaga yo'naltirilgan, tushunarli va strukturalashgan o'quv kurslari hamda
-              dasturlarini ishlab chiqaman.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Loyihalar ===== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="dot">✳</span>
-          <span data-uz="Loyihalar" data-ru="Проекты">Loyihalar</span>
-        </h2>
-        <div class="cards cards-2">
-          <a class="card project-card" href="https://edubaza.uz" target="_blank" rel="noopener">
-            <h3>Edubaza.uz</h3>
-            <p data-uz="O'quvchilar va o'qituvchilar uchun ta'lim resurslari platformasi."
-               data-ru="Платформа образовательных ресурсов для учеников и преподавателей.">
-              O'quvchilar va o'qituvchilar uchun ta'lim resurslari platformasi.
-            </p>
-            <span class="project-link" data-uz="Saytga o'tish ↗" data-ru="Перейти на сайт ↗">Saytga o'tish ↗</span>
-          </a>
-          <a class="card project-card" href="https://vibecoding.uz" target="_blank" rel="noopener">
-            <h3>Vibecoding.uz</h3>
-            <p data-uz="Zamonaviy dasturlashni tezkor o'rgatadigan VibeCoding kursi platformasi."
-               data-ru="Платформа курса VibeCoding для быстрого обучения современному программированию.">
-              Zamonaviy dasturlashni tezkor o'rgatadigan VibeCoding kursi platformasi.
-            </p>
-            <span class="project-link" data-uz="Saytga o'tish ↗" data-ru="Перейти на сайт ↗">Saytga o'tish ↗</span>
-          </a>
-          <a class="card project-card" href="https://topi.uz" target="_blank" rel="noopener">
-            <h3>Topi.uz</h3>
-            <p data-uz="Jamoa va hamjamiyatlar uchun mo'ljallangan onlayn platforma."
-               data-ru="Онлайн-платформа для команд и сообществ.">
-              Jamoa va hamjamiyatlar uchun mo'ljallangan onlayn platforma.
-            </p>
-            <span class="project-link" data-uz="Saytga o'tish ↗" data-ru="Перейти на сайт ↗">Saytga o'tish ↗</span>
-          </a>
-          <a class="card project-card" href="https://chatla.uz" target="_blank" rel="noopener">
-            <h3>Chatla.uz</h3>
-            <p data-uz="Muloqot va aqlli yordamchi yechimlari uchun chat platformasi."
-               data-ru="Чат-платформа для общения и умных помощников.">
-              Muloqot va aqlli yordamchi yechimlari uchun chat platformasi.
-            </p>
-            <span class="project-link" data-uz="Saytga o'tish ↗" data-ru="Перейти на сайт ↗">Saytga o'tish ↗</span>
-          </a>
-        </div>
-        <p class="note" data-uz="* Loyiha tavsiflarini istalgan vaqtda tahrirlashingiz mumkin."
-           data-ru="* Описания проектов можно отредактировать в любое время.">
-          * Loyiha tavsiflarini istalgan vaqtda tahrirlashingiz mumkin.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== Xizmatlar ===== -->
-    <section class="section section-alt" id="services">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="dot">✳</span>
-          <span data-uz="Xizmatlar" data-ru="Услуги">Xizmatlar</span>
-        </h2>
-        <div class="cards cards-3">
-          <article class="card service-card">
-            <span class="service-num">01</span>
-            <h3 data-uz="IT yechimlar" data-ru="IT-решения">IT yechimlar</h3>
-            <p data-uz="Biznes uchun veb-saytlar, platformalar va dasturiy yechimlarni ishlab chiqish."
-               data-ru="Разработка веб-сайтов, платформ и программных решений для бизнеса.">
-              Biznes uchun veb-saytlar, platformalar va dasturiy yechimlarni ishlab chiqish.
-            </p>
-          </article>
-          <article class="card service-card">
-            <span class="service-num">02</span>
-            <h3 data-uz="Konsultatsiya" data-ru="Консультации">Konsultatsiya</h3>
-            <p data-uz="Edtech, startup va texnologiya bo'yicha individual maslahat va strategiya."
-               data-ru="Индивидуальные консультации и стратегия по edtech, стартапам и технологиям.">
-              Edtech, startup va texnologiya bo'yicha individual maslahat va strategiya.
-            </p>
-          </article>
-          <article class="card service-card">
-            <span class="service-num">03</span>
-            <h3 data-uz="VibeCoding darslari" data-ru="Уроки VibeCoding">VibeCoding darslari</h3>
-            <p data-uz="Amaliyotga asoslangan, tezkor natija beradigan dasturlash darslari va kurslari."
-               data-ru="Практические уроки и курсы программирования с быстрым результатом.">
-              Amaliyotga asoslangan, tezkor natija beradigan dasturlash darslari va kurslari.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Aloqa / Footer ===== -->
-    <section class="section contact" id="contact">
-      <div class="container contact-inner">
-        <h2 class="section-title centered">
-          <span class="dot">✳</span>
-          <span data-uz="Bog'lanish" data-ru="Связаться">Bog'lanish</span>
-        </h2>
-        <p class="contact-text"
-          data-uz="Hamkorlik, darslar yoki konsultatsiya bo'yicha ijtimoiy tarmoqlar orqali yozing."
-          data-ru="По вопросам сотрудничества, уроков или консультаций пишите в социальных сетях.">
-          Hamkorlik, darslar yoki konsultatsiya bo'yicha ijtimoiy tarmoqlar orqali yozing.
-        </p>
-        <div class="socials">
-          <a class="social" href="https://instagram.com/iakadirov" target="_blank" rel="noopener">
-            <span class="social-icon">📸</span>
-            <span class="social-name">Instagram</span>
-            <span class="social-handle">@iakadirov</span>
-          </a>
-          <a class="social" href="https://t.me/iakadirov" target="_blank" rel="noopener">
-            <span class="social-icon">✈️</span>
-            <span class="social-name">Telegram</span>
-            <span class="social-handle">@iakadirov</span>
-          </a>
-          <a class="social" href="https://youtube.com/@iakadirov" target="_blank" rel="noopener">
-            <span class="social-icon">▶️</span>
-            <span class="social-name">YouTube</span>
-            <span class="social-handle">@iakadirov</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span class="logo-mark">✳</span>
-      <p>© <span id="year"></span> Ibrohim Qodirov · VibeCoding</p>
     </div>
-  </footer>
+  </section>
+
+  <!-- 2. XIZMATLAR: har biri alohida karta -->
+  <section class="bolim" id="xizmatlar">
+    <div class="ichki">
+      <h2>Xizmatlar</h2>
+      <div class="kartalar">
+
+        <article class="karta">
+          <span class="raqam">01</span>
+          <h3>Ta'lim dasturlarini tuzish</h3>
+          <p>Fanlar va sinflar uchun maqsadi aniq, bosqichma-bosqich o'quv dasturlarini ishlab chiqaman.</p>
+        </article>
+
+        <article class="karta">
+          <span class="raqam">02</span>
+          <h3>Kitoblar yozish</h3>
+          <p>O'qituvchi va o'quvchilar uchun metodik qo'llanmalar va o'quv kitoblari yozaman.</p>
+        </article>
+
+        <article class="karta">
+          <span class="raqam">03</span>
+          <h3>O'qituvchilar uchun treninglar</h3>
+          <p>Zamonaviy dars usullari bo'yicha amaliy treninglar o'tkazaman.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ISHLARIM: har bir kartaga o'z ishingiz rasmi, nomi va izohini yozing.
+       Rasm qo'shish: <div class="rasm-orni"> ichiga <img src="ish1.jpg" alt="..."> qo'ying. -->
+  <section class="bolim oq" id="ishlarim">
+    <div class="ichki">
+      <h2>Ishlarim</h2>
+      <div class="kartalar">
+
+        <article class="karta ish">
+          <div class="rasm-orni"><span>Rasm o'rni</span></div>
+          <h3>1-ish nomi</h3>
+          <p>Bu yerga ish haqida 1–2 jumla yozing.</p>
+        </article>
+
+        <article class="karta ish">
+          <div class="rasm-orni"><span>Rasm o'rni</span></div>
+          <h3>2-ish nomi</h3>
+          <p>Bu yerga ish haqida 1–2 jumla yozing.</p>
+        </article>
+
+        <article class="karta ish">
+          <div class="rasm-orni"><span>Rasm o'rni</span></div>
+          <h3>3-ish nomi</h3>
+          <p>Bu yerga ish haqida 1–2 jumla yozing.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MIJOZLAR FIKRI: faqat haqiqiy sharhlarni, egasining roziligi bilan yozing -->
+  <section class="bolim" id="fikrlar">
+    <div class="ichki">
+      <h2>Mijozlar fikri</h2>
+      <div class="kartalar">
+
+        <figure class="karta fikr">
+          <span class="yulduzlar">★★★★★</span>
+          <blockquote>Bu yerga sharh matni yoziladi.</blockquote>
+          <figcaption><b>Ism Familiya</b><span>Lavozimi, maktab</span></figcaption>
+        </figure>
+
+        <figure class="karta fikr">
+          <span class="yulduzlar">★★★★★</span>
+          <blockquote>Bu yerga sharh matni yoziladi.</blockquote>
+          <figcaption><b>Ism Familiya</b><span>Lavozimi, maktab</span></figcaption>
+        </figure>
+
+        <figure class="karta fikr">
+          <span class="yulduzlar">★★★★★</span>
+          <blockquote>Bu yerga sharh matni yoziladi.</blockquote>
+          <figcaption><b>Ism Familiya</b><span>Lavozimi, maktab</span></figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SAVOL-JAVOB: savol bosilganda javob ochiladi (JS kerak emas) -->
+  <section class="bolim oq" id="savol-javob">
+    <div class="ichki tor">
+      <h2>Savol-javob</h2>
+
+      <details class="sj">
+        <summary>Ta'lim dasturini tuzish qancha vaqt oladi?</summary>
+        <p>Bu yerga javob yoziladi.</p>
+      </details>
+
+      <details class="sj">
+        <summary>Treninglar qayerda va qanday shaklda o'tkaziladi?</summary>
+        <p>Bu yerga javob yoziladi.</p>
+      </details>
+
+      <details class="sj">
+        <summary>Metodik qo'llanmalarni qayerdan olish mumkin?</summary>
+        <p>Bu yerga javob yoziladi.</p>
+      </details>
+
+      <details class="sj">
+        <summary>Siz bilan qanday bog'lanish mumkin?</summary>
+        <p>Telefon, Telegram yoki Instagram orqali yozing. Barcha ma'lumotlar pastdagi
+          <a href="#aloqa">Aloqa</a> bo'limida.</p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- 6. ALOQA -->
+  <section class="bolim" id="aloqa">
+    <div class="ichki markaz">
+      <h2>Aloqa</h2>
+      <div class="tugmalar">
+        <a class="tugma toliq" href="tel:+998970455514">📞 +998 97 045 55 14</a>
+        <a class="tugma bosh-tugma" href="https://t.me/S070901" target="_blank">✈️ <span class="yorliq">Telegram: </span>@S070901</a>
+        <a class="tugma bosh-tugma" href="https://www.instagram.com/sanjar_xudoyberdiyev01/" target="_blank">📸 <span class="yorliq">Instagram: </span>@sanjar_xudoyberdiyev01</a>
+      </div>
+      <p class="savol">Savolingiz bormi? Yozing, javob beraman.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="yil">2026</span> Sanjar Xudoyberdiyev</footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
