@@ -101,3 +101,32 @@ const chiqaruvchi = new IntersectionObserver(function (yozuvlar) {
 }, { rootMargin: "0px 0px -10% 0px" });
 
 chiqadiganlar.forEach(function (el) { chiqaruvchi.observe(el); });
+
+
+// ===== 5. Platforma: suhbat shu sahifaning o'zida ochiladi =====
+const oyna = document.getElementById("platforma-oyna");
+
+document.getElementById("platforma-och").addEventListener("click", function (hodisa) {
+  hodisa.preventDefault();
+  const ramka = document.createElement("iframe");
+  ramka.src = "/avloniy/";
+  ramka.title = "Abdulla Avloniy bilan suhbat";
+  ramka.allow = "microphone; autoplay; fullscreen";
+  oyna.append(ramka);
+  oyna.showModal();
+  document.body.style.overflow = "hidden";
+});
+
+// Yopilganda suhbat ham, ovoz ham to'xtaydi
+function platformaniYop() {
+  const ramka = oyna.querySelector("iframe");
+  if (ramka) {
+    if (ramka.contentWindow.speechSynthesis) ramka.contentWindow.speechSynthesis.cancel();
+    ramka.remove();
+  }
+  document.body.style.overflow = "";
+  if (oyna.open) oyna.close();
+}
+
+document.getElementById("platforma-yop").addEventListener("click", platformaniYop);
+oyna.addEventListener("close", platformaniYop);   // Esc tugmasi bilan yopilganda
